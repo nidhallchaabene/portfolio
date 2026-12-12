@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nidhal Chaabene · Cybersecurity Engineer</title>
+<meta name="description" content="Nidhal Chaabene, Cybersecurity Engineer & IT System Administrator in Tunis. SOC operations on Microsoft Defender and Sentinel, incident response and automation.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0f18'/><path d='M16 5l9 3.5v6.5c0 5.5-3.8 9.6-9 11.5-5.2-1.9-9-6-9-11.5V8.5z' fill='none' stroke='%238b95f0' stroke-width='2.2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f18; --bg2:#10151f; --card:#141a28; --card2:#1a2234;
+  --line:#232c40; --line2:#323d58;
+  --text:#eff1f5; --muted:#a6aec4; --dim:#6b7590;
+  --violet:#5e6ad2; --lilac:#8b95f0; --soft:rgba(94,106,210,.14);
+  --red:#f87171; --ok:#4ade80;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(1000px 700px at 70% -5%,rgba(94,106,210,.22),transparent 60%),
+    radial-gradient(800px 600px at 0% 40%,rgba(139,149,240,.07),transparent 60%),
+    radial-gradient(900px 600px at 100% 100%,rgba(94,106,210,.10),transparent 60%);}
+/* starfield */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 32% 72%,#b3baff,transparent),radial-gradient(1px 1px at 58% 34%,#fff,transparent),radial-gradient(1px 1px at 82% 62%,#b3baff,transparent),radial-gradient(1px 1px at 72% 12%,#fff,transparent),radial-gradient(1px 1px at 22% 48%,#d6daff,transparent),radial-gradient(1px 1px at 92% 28%,#fff,transparent),radial-gradient(1px 1px at 44% 90%,#d6daff,transparent);
+  background-size:600px 600px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,15,24,.7);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.14em}
+.brand svg{width:20px;height:20px;color:var(--lilac)}
+.links{display:flex;gap:34px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:transform .15s,box-shadow .2s,border-color .2s;cursor:pointer;border:1px solid transparent}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,#7480e6,var(--violet));color:#fff;box-shadow:0 8px 28px -8px rgba(94,106,210,.8),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn-primary:hover{box-shadow:0 10px 36px -6px rgba(94,106,210,1),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-ghost{border-color:var(--line2);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--lilac)}
+.icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--muted);border:1px solid var(--line2)}
+.icon-btn:hover{color:var(--text);border-color:var(--lilac)}
+svg.i{width:15px;height:15px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;padding:64px 0 40px;min-height:calc(100vh - 70px)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--lilac);text-transform:uppercase;padding:6px 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(94,106,210,.08)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lilac);box-shadow:0 0 10px var(--lilac)}
+.h-light{font-size:clamp(24px,3vw,34px);font-weight:300;color:#d0d5ec;margin-top:26px;letter-spacing:-.01em}
+h1{font-size:clamp(54px,7.4vw,96px);line-height:1;font-weight:700;letter-spacing:-.04em;margin-top:4px}
+h1 span{background:linear-gradient(180deg,#fff 30%,#b3baff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--lilac);margin:22px 0 14px}
+.lead{font-size:16.5px;color:var(--muted);max-width:540px}
+.cta{display:flex;align-items:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+
+.term{margin-top:34px;max-width:440px;border:1px solid var(--line2);border-radius:14px;background:rgba(16,21,31,.85);box-shadow:0 20px 50px -20px rgba(94,106,210,.5);font-family:var(--mono);font-size:12px;overflow:hidden}
+.term-h{display:flex;justify-content:space-between;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--dim);font-size:10.5px;letter-spacing:.1em}
+.term-h b{color:var(--lilac);font-weight:500;display:flex;align-items:center;gap:6px}
+.term-h b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.term-b{padding:12px 14px;min-height:118px;line-height:1.9}
+.term-b div{white-space:nowrap;overflow:hidden}
+.term-b .warn{color:#fca5a5}.term-b .ok{color:#86efac}.term-b .info{color:#b3baff}
+.caret{display:inline-block;width:7px;height:13px;background:var(--lilac);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* photo on pedestal */
+.stage{position:relative;height:620px;display:flex;align-items:flex-end;justify-content:center}
+.stage .glow{position:absolute;bottom:40px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(94,106,210,.45),rgba(94,106,210,.08) 60%,transparent)}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(139,149,240,.25);left:50%;transform:translateX(-50%)}
+.ring.r1{width:440px;height:440px;bottom:90px}
+.ring.r2{width:560px;height:560px;bottom:30px;border-style:dashed;border-color:rgba(139,149,240,.14);animation:spin 80s linear infinite}
+@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+.portrait{position:relative;z-index:2;width:400px;height:540px;margin-bottom:38px;
+  -webkit-mask-image:radial-gradient(ellipse 62% 72% at 50% 46%,#000 62%,transparent 80%);mask-image:radial-gradient(ellipse 62% 72% at 50% 46%,#000 62%,transparent 80%)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.portrait.cutout{-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.portrait.cutout img{object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 0 30px rgba(94,106,210,.35))}
+.pedestal{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:420px;height:58px;z-index:3}
+.pedestal .top{position:absolute;inset:0 0 18px;border-radius:50%;background:linear-gradient(180deg,#232b55,#141a28);border:1px solid rgba(139,149,240,.5);box-shadow:0 0 40px rgba(94,106,210,.6),inset 0 2px 0 rgba(179,186,255,.4)}
+.pedestal .edge{position:absolute;left:4%;right:4%;bottom:0;height:34px;border-radius:0 0 50% 50%/0 0 100% 100%;background:linear-gradient(180deg,#171d38,#0b0f18);z-index:-1}
+.float{position:absolute;z-index:4;background:rgba(20,26,40,.88);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:14px;padding:11px 15px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.float .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--lilac)}
+.float strong{display:block;font-size:14px;margin-top:2px}
+.float small{font-size:11.5px;color:var(--muted)}
+.float.f1{left:-6px;bottom:150px}
+.float.f2{right:-6px;top:120px}
+.float.f2 strong{font-size:22px;letter-spacing:-.02em}
+.now-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:6px;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+
+/* stats band */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(26,34,52,.6),rgba(16,21,31,.6));margin-bottom:30px}
+.stat{padding:26px 28px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--dim)}
+.stat b{display:block;font-size:38px;font-weight:700;letter-spacing:-.03em;margin-top:4px;background:linear-gradient(180deg,#fff,#b3baff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* sections */
+section{padding:110px 0 90px;position:relative}
+.sec-head{text-align:center;margin-bottom:56px}
+.sec-label{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--dim)}
+.sec-head .h-light{font-size:clamp(20px,2.4vw,26px);margin-top:14px}
+h2{font-size:clamp(32px,4.4vw,50px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.sec-head p{color:var(--muted);max-width:560px;margin:16px auto 0;font-size:15.5px}
+
+.card{background:linear-gradient(180deg,rgba(26,34,52,.75),rgba(16,21,31,.75));border:1px solid var(--line);border-radius:20px;padding:28px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(139,149,240,.5),transparent)}
+.card-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--dim);margin-bottom:18px}
+.card-top .n{color:var(--text)}
+.card-top .n i{font-style:normal;color:var(--dim)}
+.card h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.card .sub{font-weight:300;color:#d0d5ec;font-size:15px}
+.card p{font-size:14px;color:var(--muted);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.chip{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:999px;background:var(--soft);color:#d6daff;border:1px solid rgba(139,149,240,.22)}
+.chip.dim{background:rgba(255,255,255,.03);color:var(--muted);border-color:var(--line2)}
+
+/* role header */
+.role-card{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.role-card h3{font-size:24px}
+.meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:6px}
+.badge-now{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--ok);padding:6px 12px;border-radius:999px;border:1px solid rgba(74,222,128,.3);background:rgba(74,222,128,.06)}
+
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.kpi{display:flex;gap:30px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line2)}
+.kpi b{font-size:24px;font-weight:700;display:block;letter-spacing:-.02em}
+.kpi span{font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+
+/* lifecycle */
+.life{margin-top:22px;padding:30px 28px}
+.life-steps{display:grid;grid-template-columns:repeat(6,1fr);position:relative;margin-top:8px}
+.life-steps::before{content:"";position:absolute;top:22px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,var(--violet),var(--lilac),var(--violet));opacity:.5}
+.ls{text-align:center;position:relative}
+.ls .dot{width:44px;height:44px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line2);font-family:var(--mono);font-size:11px;color:var(--lilac);position:relative}
+.ls.hl .dot{border-color:var(--lilac);box-shadow:0 0 0 6px rgba(94,106,210,.15),0 0 24px rgba(94,106,210,.6);color:#fff;background:var(--violet)}
+.ls b{display:block;font-size:13.5px;margin-top:12px;font-weight:600}
+.ls small{display:block;font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:2px;padding:0 6px}
+.life-foot{display:flex;justify-content:center;gap:10px;margin-top:22px;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em}
+.life-foot b{color:var(--lilac);font-weight:500}
+
+/* timeline */
+.tl{margin-top:22px}
+.tl-row{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:14px;margin-bottom:10px}
+.tl-row>span{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.14em}
+.track{position:relative;height:32px;border-radius:999px;background:rgba(255,255,255,.02);border:1px solid var(--line)}
+.bar{position:absolute;top:3px;bottom:3px;border-radius:999px;font-size:10.5px;font-family:var(--mono);display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden}
+.bar.work{background:rgba(94,106,210,.25);border:1px solid rgba(139,149,240,.4);color:#e6e8ff}
+.bar.nowb{background:linear-gradient(90deg,#5e6ad2,#8b95f0);color:#fff;box-shadow:0 0 18px rgba(94,106,210,.6)}
+.bar.study{background:linear-gradient(90deg,transparent,rgba(139,149,240,.18));border:1px solid rgba(139,149,240,.3);border-left:none;color:#b3baff;justify-content:flex-end;border-radius:0 999px 999px 0}
+.years{display:grid;grid-template-columns:64px 1fr;gap:14px}
+.years div{position:relative;height:18px}
+.years i{position:absolute;font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--dim);transform:translateX(-50%)}
+.prev{margin-top:22px}
+.prev ul{list-style:none;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.prev li{font-size:14px;color:var(--muted);padding-left:18px;position:relative}
+.prev li::before{content:"›";position:absolute;left:2px;color:var(--lilac);font-weight:700}
+
+/* projects */
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.proj ul{list-style:none;margin-top:14px}
+.proj li{font-size:13.5px;color:var(--muted);padding-left:20px;position:relative;margin-bottom:5px}
+.proj li::before{content:"✓";position:absolute;left:0;color:var(--lilac);font-size:12px;top:1px}
+.proj .btn{margin-top:20px}
+.more-head{display:flex;justify-content:space-between;align-items:center;margin:34px 0 14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--dim)}
+.more-head a{color:var(--lilac)}
+.more-head a:hover{color:var(--text)}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mini{display:block;padding:22px 24px;transition:border-color .2s,transform .2s}
+.mini:hover{border-color:var(--line2);transform:translateY(-2px)}
+.mini-top{display:flex;align-items:center;gap:10px}
+.mini-top svg{width:16px;height:16px;color:var(--muted);flex:none}
+.mini-top b{font-family:var(--mono);font-size:14px;font-weight:600}
+.mini-top .arrow{margin-left:auto;color:var(--lilac);font-family:var(--mono);font-size:13px;transition:transform .2s}
+.mini:hover .arrow{transform:translateX(3px)}
+.lang{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:10px}
+.lang i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.mini p{margin-top:8px}
+.mini .chips{margin-top:12px}
+.mini .btn{margin-top:18px}
+.mini:hover .btn{border-color:var(--lilac)}
+.diagram{background:rgba(11,15,24,.7);border:1px solid var(--line);border-radius:14px;padding:18px;font-family:var(--mono);font-size:10.5px;margin:18px 0 4px}
+.dg-label{color:var(--dim);letter-spacing:.15em;font-size:9.5px;margin-bottom:10px}
+.dg-row{display:flex;align-items:stretch;gap:6px}
+.dg-col{display:flex;flex-direction:column;gap:6px;flex:1}
+.node{border:1px solid var(--line2);border-radius:8px;padding:7px 9px;background:var(--card);color:var(--text);line-height:1.35}
+.node small{display:block;color:var(--muted);font-size:9.5px}
+.node.hl{border-color:var(--lilac);box-shadow:0 0 16px rgba(94,106,210,.4)}
+.node.red{border-color:rgba(248,113,113,.5);color:#fecaca}
+.node.ok{border-color:rgba(74,222,128,.4)}
+.dg-arrow{display:flex;align-items:center;color:var(--lilac)}
+.dg-foot{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2);display:flex;justify-content:space-between;color:var(--muted);gap:8px;flex-wrap:wrap}
+.dg-foot b{color:var(--lilac);font-weight:500}
+
+/* shield + skills */
+.shield-map{display:grid;grid-template-columns:1fr 300px 1fr;gap:26px;align-items:center}
+.sk-col{display:grid;gap:16px}
+.sk{position:relative;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(20,26,40,.7)}
+.sk h4{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.sk h4 em{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line2);color:var(--lilac);font-style:normal}
+.sk h4 em svg{width:14px;height:14px}
+.sk .chips{margin-top:10px}
+.sk .chip{font-size:10.5px;padding:3px 8px}
+.sk-col.l .sk::after,.sk-col.r .sk::after{content:"";position:absolute;top:50%;width:26px;border-top:1px dashed rgba(139,149,240,.45)}
+.sk-col.l .sk::after{right:-27px}
+.sk-col.r .sk::after{left:-27px}
+.core{position:relative;height:340px;display:grid;place-items:center}
+.core .halo{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(closest-side,rgba(94,106,210,.5),transparent);}
+.core .orb{position:absolute;width:250px;height:250px;border-radius:50%;border:1px dashed rgba(139,149,240,.3);animation:spin2 50s linear infinite}
+.core .orb2{width:190px;height:190px;border-style:solid;border-color:rgba(139,149,240,.18);animation-direction:reverse;animation-duration:35s}
+.core .orb::before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--lilac);box-shadow:0 0 12px var(--lilac)}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.core svg.shield{position:relative;width:130px;filter:drop-shadow(0 0 30px rgba(94,106,210,.8))}
+.core .plate{position:absolute;bottom:22px;width:200px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(139,149,240,.5),transparent);border:1px solid rgba(139,149,240,.35)}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:20px}
+.about .card p{font-size:15px}
+.about .card p.big{font-size:19px;color:var(--text);font-weight:400;line-height:1.5;margin-top:0}
+.facts{display:grid;gap:16px}
+.fact .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--dim)}
+.fact .v{font-size:14.5px;margin-top:3px}
+
+/* contact */
+.contact-box{max-width:760px;margin:0 auto;text-align:center;padding:60px 40px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(600px 300px at 50% 0%,rgba(94,106,210,.25),transparent 70%),linear-gradient(180deg,rgba(26,34,52,.7),rgba(16,21,31,.7))}
+.contact-box h2{margin-top:6px}
+.contact-box > p{color:var(--muted);margin:14px auto 0;max-width:460px}
+.email-pill{display:inline-flex;align-items:center;gap:6px;margin-top:28px;padding:6px 6px 6px 20px;border-radius:999px;border:1px solid var(--line2);background:rgba(11,15,24,.7)}
+.email-pill a{font-family:var(--mono);font-size:13.5px}
+.socials{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.where{margin-top:20px;font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.06em}
+.where b{color:var(--muted);font-weight:500}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px;text-align:left}
+form .full{grid-column:1/-1}
+label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--dim);display:grid;gap:6px;text-transform:uppercase}
+input,textarea{font:inherit;font-family:var(--sans);font-size:15px;letter-spacing:0;text-transform:none;color:var(--text);background:rgba(11,15,24,.7);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{border-color:var(--lilac);box-shadow:0 0 0 3px rgba(94,106,210,.2)}
+textarea{min-height:120px;resize:vertical}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--card2);border:1px solid var(--lilac);padding:10px 18px;border-radius:999px;font-family:var(--mono);font-size:12px;transition:.25s;pointer-events:none;z-index:99}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:11px;letter-spacing:.12em;font-family:var(--mono)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.ring.r2,.core .orb{animation:none}}
+
+@media (max-width:980px){
+  .links{display:none}
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:36px}
+  .stage{height:500px;order:-1}
+  .portrait{width:320px;height:440px}
+  .stage .glow{width:420px;height:420px}
+  .ring.r1{width:360px;height:360px}.ring.r2{width:440px;height:440px}
+  .pedestal{width:340px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .grid4,.projects,.more,.about,.prev ul{grid-template-columns:1fr}
+  .shield-map{grid-template-columns:1fr}
+  .core{height:260px;order:-1}
+  .sk-col .sk::after{display:none}
+  .life-steps{grid-template-columns:repeat(3,1fr);row-gap:24px}
+  .life-steps::before{display:none}
+  form{grid-template-columns:1fr}
+  .contact-box{padding:44px 22px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5l8 3v6c0 5-3.4 8.7-8 10.5-4.6-1.8-8-5.5-8-10.5v-6z"/><path d="M12 9v4M12 16h.01"/></svg>
+      NIDHAL CHAABENE</a>
+    <div class="links">
+      <a href="#experience">EXPERIENCE</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+    <a class="btn btn-primary" href="#" data-resume>Resume
+      <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a>
+  </div>
+</nav>
+
+<main id="top">
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <span class="pill">SOC · Incident response · Microsoft security</span>
+      <div class="h-light">From first alert to fixed machine</div>
+      <h1><span>Nidhal Chaabene</span></h1>
+      <div class="role">// Cybersecurity Engineer &amp; IT System Administrator</div>
+      <p class="lead">I work in a SOC on Microsoft Defender and Sentinel. I hold both the security and the admin access, so I take an incident all the way from detection to remediation myself, with no handoff to another team.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#experience">See my work
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        <a class="icon-btn" href="https://github.com/nidhallchaabene" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/nidhal-chaabene/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+      </div>
+      <div class="term" aria-label="Example of an incident handled from alert to remediation">
+        <div class="term-h"><span>SOC://incident-flow</span><b>LIVE</b></div>
+        <div class="term-b" id="term"></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="glow"></div>
+      <div class="ring r2"></div>
+      <div class="ring r1"></div>
+      <div class="portrait cutout" id="portrait"><img src="assets/photo-cutout.png" alt="Portrait of Nidhal Chaabene"></div>
+      <div class="pedestal"><div class="top"></div><div class="edge"></div></div>
+      <div class="float f1">
+        <div class="k"><span class="now-dot"></span>NOW</div>
+        <strong>Cybersecurity Engineer</strong>
+        <small>Medius · Tunis, Tunisia</small>
+      </div>
+      <div class="float f2">
+        <div class="k">MTTR</div>
+        <strong>&lt; 2 hours</strong>
+        <small>alert → remediation</small>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="k">INCIDENTS</div><b data-count="50" data-suffix="+">50+</b><span>handled every week</span></div>
+    <div class="stat"><div class="k">MTTR</div><b>&lt;2h</b><span>mean time to remediate</span></div>
+    <div class="stat"><div class="k">USERS</div><b data-count="900" data-suffix="+">900+</b><span>across global offices</span></div>
+    <div class="stat"><div class="k">DEVICES</div><b data-count="1000" data-suffix="+">1,000+</b><span>under Defender policy</span></div>
+  </div>
+</div>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">01 / EXPERIENCE</div>
+      <div class="h-light">Security and admin access in one person</div>
+      <h2>No handoffs, no waiting</h2>
+    </div>
+
+    <div class="role-card reveal">
+      <div>
+        <h3>Cybersecurity Engineer &amp; IT System Administrator · Medius</h3>
+        <div class="meta">Jun 2026 – Present · Tunis, Tunisia (Hybrid)</div>
+      </div>
+      <span class="badge-now">● CURRENT ROLE</span>
+    </div>
+
+    <div class="grid4">
+      <div class="card reveal">
+        <div class="card-top"><span>SOC</span><span class="n">01 <i>/04</i></span></div>
+        <div class="sub">Watch, triage, respond</div>
+        <h3>Incident response, end to end</h3>
+        <p>I monitor and investigate alerts in Microsoft Defender and Sentinel and handle 50+ incidents a week across the Microsoft security stack. With admin access too, I fix affected systems myself.</p>
+        <div class="kpi">
+          <div><b>50+</b><span>incidents / week</span></div>
+          <div><b>&lt;2h</b><span>MTTR</span></div>
+          <div><b>0</b><span>handoffs</span></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="card-top"><span>ENDPOINT</span><span class="n">02 <i>/04</i></span></div>
+        <div class="sub">Protect without slowing people down</div>
+        <h3>Defender policies through Intune</h3>
+        <p>I tune Microsoft Defender policies in Intune across 1,000+ managed devices, including attack surface reduction rules and developer exceptions, balancing protection against developer productivity.</p>
+        <div class="chips"><span class="chip">Defender for Endpoint</span><span class="chip">Intune</span><span class="chip">ASR rules</span><span class="chip">Dev exceptions</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="card-top"><span>AUTOMATION</span><span class="n">03 <i>/04</i></span></div>
+        <div class="sub">Do it once, then script it</div>
+        <h3>Playbooks and automated response</h3>
+        <p>I write the incident response playbooks that standardize triage, containment and remediation, and automate detection, alerting and remediation workflows with PowerShell and Power Automate.</p>
+        <div class="chips"><span class="chip">IR playbooks</span><span class="chip">PowerShell</span><span class="chip">Power Automate</span><span class="chip">KQL</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="card-top"><span>INFRASTRUCTURE</span><span class="n">04 <i>/04</i></span></div>
+        <div class="sub">Keep 900+ people running</div>
+        <h3>Microsoft 365 and Azure</h3>
+        <p>I administer Exchange Online, SharePoint, Teams, Entra ID, Intune and Azure infrastructure for global offices, and handle support and incident tickets in Jira, the device lifecycle and documentation.</p>
+        <div class="chips"><span class="chip dim">Exchange Online</span><span class="chip dim">SharePoint</span><span class="chip dim">Teams</span><span class="chip dim">Entra ID</span><span class="chip dim">Azure</span><span class="chip dim">Jira</span></div>
+      </div>
+    </div>
+
+    <div class="card life reveal">
+      <div class="card-top"><span>HOW AN INCIDENT MOVES</span><span>ONE OWNER, START TO FINISH</span></div>
+      <div class="life-steps">
+        <div class="ls hl"><div class="dot">01</div><b>Detect</b><small>Sentinel &amp; Defender alerts</small></div>
+        <div class="ls"><div class="dot">02</div><b>Triage</b><small>true or false positive</small></div>
+        <div class="ls"><div class="dot">03</div><b>Investigate</b><small>KQL, device timeline</small></div>
+        <div class="ls"><div class="dot">04</div><b>Contain</b><small>isolate, revoke, block</small></div>
+        <div class="ls hl"><div class="dot">05</div><b>Remediate</b><small>fix it on the system</small></div>
+        <div class="ls"><div class="dot">06</div><b>Document</b><small>playbook &amp; ticket</small></div>
+      </div>
+      <div class="life-foot"><span>MEAN TIME TO REMEDIATE</span><b>&lt; 2 HOURS</b></div>
+    </div>
+
+    <div class="card tl reveal" aria-label="Career timeline: IT Support Specialist at 5CA from July 2024 to June 2026; Cybersecurity Engineer at Medius since June 2026; software engineering degree from ESPRIT, graduated February 2025.">
+      <div class="card-top"><span>CAREER LINE</span><span>2024 → NOW</span></div>
+      <div class="tl-row"><span>WORK</span>
+        <div class="track">
+          <div class="bar work" style="left:16.7%;width:63%">5CA · IT Support Specialist</div>
+          <div class="bar nowb" style="left:80.6%;width:19.4%">Medius</div>
+        </div>
+      </div>
+      <div class="tl-row"><span>STUDY</span>
+        <div class="track"><div class="bar study" style="left:0;width:37.5%">ESPRIT · grad. Feb 2025</div></div>
+      </div>
+      <div class="years"><span></span>
+        <div><i style="left:1.5%">2024</i><i style="left:33.3%">2025</i><i style="left:66.6%">2026</i><i style="left:97%">NOW</i></div>
+      </div>
+    </div>
+
+    <div class="card prev reveal">
+      <div class="card-top"><span>BEFORE</span><span>JUL 2024 – JUN 2026 · REMOTE</span></div>
+      <h3>IT Support Specialist · 5CA</h3>
+      <ul>
+        <li>Administered Azure Virtual Desktop and Microsoft 365: user access, RBAC assignments and MFA enforcement through Entra ID in a cloud-first company.</li>
+        <li>Wrote PowerShell scripts that automate user provisioning, license assignment and access reviews, making them more consistent and cutting manual work.</li>
+        <li>Monitored Azure Activity Logs and Entra ID Protection alerts for anomalous sign-ins and unauthorized access, and escalated confirmed threats.</li>
+        <li>Handled security tickets such as phishing reports and account anomalies: first triage, documented findings and contributions to internal runbooks.</li>
+      </ul>
+      <div class="chips"><span class="chip">Azure Virtual Desktop</span><span class="chip">Entra ID</span><span class="chip">RBAC · MFA</span><span class="chip">PowerShell</span><span class="chip">Entra ID Protection</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">02 / PROJECTS</div>
+      <div class="h-light">Built in my own lab</div>
+      <h2>Where I practise attack and defence</h2>
+    </div>
+    <div class="projects">
+      <div class="card proj reveal">
+        <div class="card-top"><span>CLOUD LAB</span><span class="n">01 <i>/02</i></span></div>
+        <div class="sub">Let attackers in, on purpose</div>
+        <h3>SOC and honeynet in Azure</h3>
+        <p>Deliberately exposed Azure VMs took live attack traffic for 72 hours while their logs fed Microsoft Sentinel.</p>
+        <div class="diagram" aria-hidden="true">
+          <div class="dg-label">LIVE TRAFFIC → DETECTION</div>
+          <div class="dg-row">
+            <div class="dg-col"><div class="node red">Internet<small>live attackers</small></div></div>
+            <div class="dg-arrow">→</div>
+            <div class="dg-col"><div class="node">Honeynet<small>exposed VMs</small></div></div>
+            <div class="dg-arrow">→</div>
+            <div class="dg-col"><div class="node">Log Analytics<small>workspace</small></div></div>
+            <div class="dg-arrow">→</div>
+            <div class="dg-col"><div class="node hl">Sentinel<small>custom rules</small></div></div>
+          </div>
+          <div class="dg-foot"><span>EXPOSURE WINDOW</span><b>72 hours live</b></div>
+        </div>
+        <ul>
+          <li>Logs ingested through Log Analytics into Sentinel.</li>
+          <li>Custom detection rules written for the attacks seen.</li>
+          <li>Attacker TTPs documented over the 72 hours.</li>
+        </ul>
+        <div class="chips"><span class="chip">Azure VMs</span><span class="chip">Sentinel</span><span class="chip">Log Analytics</span><span class="chip">KQL</span></div>
+        <a class="btn btn-ghost" href="https://github.com/nidhallchaabene/Sentinel-Lab" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <div class="card proj reveal">
+        <div class="card-top"><span>ON-PREM LAB</span><span class="n">02 <i>/02</i></span></div>
+        <div class="sub">Onboarding, scripted</div>
+        <h3>Active Directory with automated user provisioning</h3>
+        <p>An on-premises Active Directory built from scratch, simulating how a real company brings in new staff.</p>
+        <div class="diagram" aria-hidden="true">
+          <div class="dg-label">ONBOARDING PIPELINE</div>
+          <div class="dg-row">
+            <div class="dg-col"><div class="node">users.csv<small>new hires</small></div></div>
+            <div class="dg-arrow">→</div>
+            <div class="dg-col"><div class="node hl">PowerShell<small>bulk create</small></div></div>
+            <div class="dg-arrow">→</div>
+            <div class="dg-col"><div class="node">AD DS<small>domain</small></div></div>
+          </div>
+          <div class="dg-row" style="margin-top:6px">
+            <div class="dg-col"><div class="node ok">OUs<small>structure</small></div></div>
+            <div class="dg-col"><div class="node ok">Groups<small>access</small></div></div>
+            <div class="dg-col"><div class="node ok">GPOs<small>enforced</small></div></div>
+          </div>
+          <div class="dg-foot"><span>SIMULATES</span><b>real enterprise onboarding</b></div>
+        </div>
+        <ul>
+          <li>Bulk user creation scripted in PowerShell.</li>
+          <li>OU structure built to mirror a company.</li>
+          <li>Group Policy enforced on users and machines.</li>
+        </ul>
+        <div class="chips"><span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">PowerShell</span><span class="chip">GPO</span></div>
+        <a class="btn btn-ghost" href="https://github.com/nidhallchaabene/ActiveDirectoryLab" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+    </div>
+
+    <div class="more-head reveal"><span>MORE ON GITHUB</span><a href="https://github.com/nidhallchaabene?tab=repositories" target="_blank" rel="noopener">ALL REPOSITORIES →</a></div>
+    <div class="more">
+      <a class="card mini reveal" href="https://github.com/nidhallchaabene/File-Integrity-Monitor" target="_blank" rel="noopener">
+        <div class="mini-top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>
+          <b>File-Integrity-Monitor</b><span class="arrow">↗</span>
+        </div>
+        <span class="lang"><i style="background:#5391fe"></i>PowerShell</span>
+        <p>Records a baseline of file hashes for a folder, then watches it and reports new, changed and deleted files in real time.</p>
+        <div class="chips"><span class="chip">PowerShell</span><span class="chip">SHA-512 hashing</span><span class="chip">FIM</span></div>
+        <span class="btn btn-ghost">View on GitHub →</span>
+      </a>
+      <a class="card mini reveal" href="https://github.com/nidhallchaabene/DevSecOps" target="_blank" rel="noopener">
+        <div class="mini-top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 8.5v4a3 3 0 0 0 3 3h6.5M8.5 6h7"/></svg>
+          <b>DevSecOps</b><span class="arrow">↗</span>
+        </div>
+        <span class="lang"><i style="background:#b07219"></i>Java · Jenkins</span>
+        <p>A CI/CD pipeline for a Java app with security checks built in: code analysis, dependency scanning, then build and deploy.</p>
+        <div class="chips"><span class="chip">Jenkins</span><span class="chip">SonarQube</span><span class="chip">OWASP Dependency-Check</span><span class="chip">Docker</span><span class="chip">Ansible</span></div>
+        <span class="btn btn-ghost">View on GitHub →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">03 / SKILLS &amp; ABOUT</div>
+      <div class="h-light">One defender</div>
+      <h2>Every surface I cover</h2>
+    </div>
+
+    <div class="shield-map reveal">
+      <div class="sk-col l">
+        <div class="sk"><h4><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></em>SOC &amp; incident response</h4>
+          <div class="chips"><span class="chip">Sentinel</span><span class="chip">Defender</span><span class="chip">KQL</span><span class="chip">SIEM</span><span class="chip">Wazuh</span><span class="chip">IR playbooks</span><span class="chip">Shuffle</span><span class="chip">TheHive</span><span class="chip">MISP</span><span class="chip">Cortex</span><span class="chip">Nmap</span><span class="chip">Nessus</span></div></div>
+        <div class="sk"><h4><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></em>Endpoint &amp; Microsoft 365</h4>
+          <div class="chips"><span class="chip">Intune</span><span class="chip">Defender policies</span><span class="chip">ASR</span><span class="chip">Exchange Online</span><span class="chip">SharePoint</span><span class="chip">Teams</span></div></div>
+        <div class="sk"><h4><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></em>Cloud &amp; identity</h4>
+          <div class="chips"><span class="chip">Azure</span><span class="chip">AVD</span><span class="chip">Entra ID</span><span class="chip">RBAC</span><span class="chip">NSGs</span><span class="chip">Log Analytics</span></div></div>
+      </div>
+
+      <div class="core" aria-hidden="true">
+        <div class="halo"></div>
+        <div class="orb"></div>
+        <div class="orb orb2"></div>
+        <div class="plate"></div>
+        <svg class="shield" viewBox="0 0 120 140">
+          <defs>
+            <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3baff"/><stop offset=".5" stop-color="#5e6ad2"/><stop offset="1" stop-color="#262d78"/></linearGradient>
+            <linearGradient id="sg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".5"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <path d="M60 4l50 18v38c0 34-22 60-50 74C32 120 10 94 10 60V22z" fill="url(#sg)" stroke="#d6daff" stroke-width="2"/>
+          <path d="M60 14l40 14v32c0 28-18 50-40 62z" fill="url(#sg2)" opacity=".35"/>
+          <circle cx="60" cy="62" r="11" fill="#0b0f18"/>
+          <path d="M55 70h10l3 22H52z" fill="#0b0f18"/>
+        </svg>
+      </div>
+
+      <div class="sk-col r">
+        <div class="sk"><h4><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></em>Network &amp; infrastructure</h4>
+          <div class="chips"><span class="chip">FortiGate</span><span class="chip">OPNsense</span><span class="chip">pfSense</span><span class="chip">IPFire</span><span class="chip">ACLs</span><span class="chip">VNets</span><span class="chip">EVE-NG</span></div></div>
+        <div class="sk"><h4><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></em>Scripting &amp; automation</h4>
+          <div class="chips"><span class="chip">PowerShell</span><span class="chip">Power Automate</span><span class="chip">Python</span><span class="chip">REST APIs</span><span class="chip">n8n</span><span class="chip">Git</span><span class="chip">C#</span></div></div>
+        <div class="sk"><h4><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></em>IT operations &amp; tooling</h4>
+          <div class="chips"><span class="chip dim">Active Directory</span><span class="chip dim">Jira</span><span class="chip dim">File integrity monitoring</span><span class="chip dim">Device lifecycle</span><span class="chip dim">On/offboarding</span><span class="chip dim">Kali Linux</span></div></div>
+      </div>
+    </div>
+
+    <div class="about">
+      <div class="card reveal">
+        <div class="card-top"><span>ABOUT</span><span>THE SHORT VERSION</span></div>
+        <p class="big">I sit between security and infrastructure, which lets me go from detection to remediation myself.</p>
+        <p>Day to day I work in a SOC on the Microsoft security stack, while also running Microsoft 365 and Azure for 900+ users. Before that I spent two years in IT support at 5CA, where I started taking on security tickets and automating access management with PowerShell.</p>
+        <p>I'm now growing into a dedicated cybersecurity role in security operations. Outside work I build labs to practise detection and study attacker behaviour.</p>
+      </div>
+      <div class="card facts reveal">
+        <div class="fact"><div class="k">BASED IN</div><div class="v">Tunis, Tunisia</div></div>
+        <div class="fact"><div class="k">EDUCATION</div><div class="v">Software Engineering Degree, Network Infrastructure &amp; Data Security · ESPRIT School of Engineering · Feb 2025</div></div>
+        <div class="fact"><div class="k">LANGUAGES</div>
+          <div class="chips" style="margin-top:6px"><span class="chip dim">Arabic · native</span><span class="chip dim">English · C1 (IELTS 7.5)</span><span class="chip dim">French · C1</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <div class="sec-label">04 / CONTACT</div>
+      <div class="h-light" style="margin-top:14px">Ready when you are</div>
+      <h2>Let's talk</h2>
+      <p>Email is the quickest way to reach me. The form below works too.</p>
+      <div class="email-pill">
+        <a href="mailto:nidhall.chaabene@gmail.com" id="email">nidhall.chaabene@gmail.com</a>
+        <button class="btn btn-primary" id="copy" type="button">Copy</button>
+      </div>
+      <div class="socials">
+        <a class="btn btn-ghost" href="https://github.com/nidhallchaabene" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/nidhal-chaabene/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="#" data-resume>Resume</a>
+      </div>
+      <div class="where"><b>Tunis, Tunisia</b> · <span id="clock">--:--</span> local time (UTC+1)</div>
+      <form id="form">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label class="full">Message<textarea name="message" required></textarea></label>
+        <button class="btn btn-primary full" type="submit" style="justify-self:center">Send message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> NIDHAL CHAABENE</span><span>DETECT · CONTAIN · REMEDIATE</span></div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+// count-up stats when visible
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(el=>{
+    if(reduce)return;const end=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now(),d=1300;
+    const tick=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString('en-US')+suf;if(p<1)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
+  });
+}),{threshold:.4});
+document.querySelectorAll('.stats').forEach(s=>cio.observe(s));
+
+// terminal: an illustrative incident, typed line by line
+const lines=[
+  ['info','> sentinel: risky sign-in flagged for a user'],
+  ['warn','! defender: suspicious process on endpoint'],
+  ['info','> triage: confirmed, true positive'],
+  ['info','> contain: device isolated, sessions revoked'],
+  ['ok','✓ remediated and documented, under 2h'],
+];
+const term=document.getElementById('term');
+function play(){
+  term.innerHTML='';let i=0;
+  const next=()=>{
+    if(i>=lines.length){const c=document.createElement('div');c.innerHTML='<span class="caret"></span>';term.appendChild(c);setTimeout(play,5000);return}
+    const [cls,txt]=lines[i++],d=document.createElement('div');d.className=cls;term.appendChild(d);
+    if(reduce){d.textContent=txt;next();return}
+    let k=0;const t=setInterval(()=>{d.textContent=txt.slice(0,++k);if(k>=txt.length){clearInterval(t);setTimeout(next,450)}},22);
+  };next();
+}
+play();
+
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
+// Resume buttons: no PDF yet, show a short note instead
+document.querySelectorAll('[data-resume]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();toast('Resume coming soon')}));
+document.getElementById('copy').onclick=()=>navigator.clipboard.writeText(document.getElementById('email').textContent).then(()=>toast('Email copied'));
+
+const clock=()=>document.getElementById('clock').textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Tunis'}).format(new Date());
+clock();setInterval(clock,30000);
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// The form opens the visitor's email app with the message filled in (no server needed)
+document.getElementById('form').onsubmit=e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const body=`${f.get('message')}\n\n— ${f.get('name')} (${f.get('email')})`;
+  location.href=`mailto:nidhall.chaabene@gmail.com?subject=${encodeURIComponent('Hello from '+f.get('name'))}&body=${encodeURIComponent(body)}`;
+};
+</script>
+</body>
+</html>
