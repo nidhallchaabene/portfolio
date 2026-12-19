@@ -291,7 +291,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <a href="#skills">SKILLS</a>
       <a href="#contact">CONTACT</a>
     </div>
-    <a class="btn btn-primary" href="#" data-resume>Resume
+    <a class="btn btn-primary" href="assets/Nidhal_Chaabene_CV.pdf" target="_blank" rel="noopener">Resume
       <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a>
   </div>
 </nav>
@@ -609,7 +609,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div class="socials">
         <a class="btn btn-ghost" href="https://github.com/nidhallchaabene" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/nidhal-chaabene/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="#" data-resume>Resume</a>
+        <a class="btn btn-ghost" href="assets/Nidhal_Chaabene_CV.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
       <div class="where"><b>Tunis, Tunisia</b> · <span id="clock">--:--</span> local time (UTC+1)</div>
       <form id="form">
@@ -668,8 +668,6 @@ function play(){
 play();
 
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
-// Resume buttons: no PDF yet, show a short note instead
-document.querySelectorAll('[data-resume]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();toast('Resume coming soon')}));
 document.getElementById('copy').onclick=()=>navigator.clipboard.writeText(document.getElementById('email').textContent).then(()=>toast('Email copied'));
 
 const clock=()=>document.getElementById('clock').textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Tunis'}).format(new Date());
